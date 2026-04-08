@@ -1,12 +1,10 @@
 const http = require('http');
 const {datasets} = require("zoau") // import the datasets class from the zoau module
-const data = /^\/data\/.*/ // "/data/<member>"
 const { spawn } = require("child_process");
-const { error } = require('console');
 const { stderr, stdout } = require('process');
 const querystring = require("querystring");
 const { type } = require('os');
-
+const fs = require('fs');
 
 const hostname = '0.0.0.0';
 const port = process.env.PORT || 0;
@@ -19,7 +17,6 @@ function sendResponse(res, content, code, type){
 }
 
 const server = http.createServer((req, res) => {
-    const fs = require('fs');
 
     if(req.url == "/index"){
         if(req.method == "GET"){
